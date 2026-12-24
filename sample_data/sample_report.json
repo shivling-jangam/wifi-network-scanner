@@ -1,0 +1,243 @@
+{
+  "status": "completed",
+  "method": "os_scan_results_analysis",
+  "source": "synthetic-demo",
+  "summary": {
+    "networks": 11,
+    "by_security": {
+      "wpa2": 5,
+      "open": 2,
+      "wep": 1,
+      "wpa3": 1,
+      "wpa/wpa2": 1,
+      "enterprise": 1
+    },
+    "by_band": {
+      "2.4GHz": 8,
+      "5GHz": 3
+    },
+    "hidden_networks": 1,
+    "redacted_networks": 0,
+    "own_networks_found": 1,
+    "findings": 4,
+    "by_severity": {
+      "high": 1,
+      "medium": 0,
+      "low": 1,
+      "info": 2
+    },
+    "recommended_24ghz_channel": 1
+  },
+  "networks": [
+    {
+      "ssid": "HomeNet",
+      "ssid_visibility": "visible",
+      "bssid": "aa:bb:cc:11:22:33",
+      "channel": 6,
+      "band": "2.4GHz",
+      "width_mhz": null,
+      "signal_dbm": -48,
+      "signal_estimated": false,
+      "security": "wpa2",
+      "phy": null,
+      "connected": false,
+      "raw_security": "wpa2"
+    },
+    {
+      "ssid": "HomeNet",
+      "ssid_visibility": "visible",
+      "bssid": "aa:bb:cc:11:22:34",
+      "channel": 36,
+      "band": "5GHz",
+      "width_mhz": null,
+      "signal_dbm": -55,
+      "signal_estimated": false,
+      "security": "wpa2",
+      "phy": null,
+      "connected": false,
+      "raw_security": "wpa2"
+    },
+    {
+      "ssid": "HomeNet",
+      "ssid_visibility": "visible",
+      "bssid": "de:ad:be:ef:00:01",
+      "channel": 6,
+      "band": "2.4GHz",
+      "width_mhz": null,
+      "signal_dbm": -60,
+      "signal_estimated": false,
+      "security": "open",
+      "phy": null,
+      "connected": false,
+      "raw_security": "open"
+    },
+    {
+      "ssid": "CafeGuest",
+      "ssid_visibility": "visible",
+      "bssid": "10:20:30:40:50:60",
+      "channel": 1,
+      "band": "2.4GHz",
+      "width_mhz": null,
+      "signal_dbm": -70,
+      "signal_estimated": false,
+      "security": "open",
+      "phy": null,
+      "connected": false,
+      "raw_security": "open"
+    },
+    {
+      "ssid": "OldRouter",
+      "ssid_visibility": "visible",
+      "bssid": "11:22:33:44:55:66",
+      "channel": 6,
+      "band": "2.4GHz",
+      "width_mhz": null,
+      "signal_dbm": -65,
+      "signal_estimated": false,
+      "security": "wep",
+      "phy": null,
+      "connected": false,
+      "raw_security": "wep"
+    },
+    {
+      "ssid": "Neighbor-A",
+      "ssid_visibility": "visible",
+      "bssid": "22:33:44:55:66:77",
+      "channel": 6,
+      "band": "2.4GHz",
+      "width_mhz": null,
+      "signal_dbm": -72,
+      "signal_estimated": false,
+      "security": "wpa2",
+      "phy": null,
+      "connected": false,
+      "raw_security": "wpa2"
+    },
+    {
+      "ssid": "Neighbor-B",
+      "ssid_visibility": "visible",
+      "bssid": "22:33:44:55:66:88",
+      "channel": 6,
+      "band": "2.4GHz",
+      "width_mhz": null,
+      "signal_dbm": -74,
+      "signal_estimated": false,
+      "security": "wpa3",
+      "phy": null,
+      "connected": false,
+      "raw_security": "wpa3"
+    },
+    {
+      "ssid": "Neighbor-C",
+      "ssid_visibility": "visible",
+      "bssid": "33:44:55:66:77:88",
+      "channel": 8,
+      "band": "2.4GHz",
+      "width_mhz": null,
+      "signal_dbm": -77,
+      "signal_estimated": false,
+      "security": "wpa/wpa2",
+      "phy": null,
+      "connected": false,
+      "raw_security": "wpa/wpa2"
+    },
+    {
+      "ssid": "Neighbor-D",
+      "ssid_visibility": "visible",
+      "bssid": "33:44:55:66:77:99",
+      "channel": 11,
+      "band": "2.4GHz",
+      "width_mhz": null,
+      "signal_dbm": -80,
+      "signal_estimated": false,
+      "security": "wpa2",
+      "phy": null,
+      "connected": false,
+      "raw_security": "wpa2"
+    },
+    {
+      "ssid": "",
+      "ssid_visibility": "hidden",
+      "bssid": "44:55:66:77:88:99",
+      "channel": 100,
+      "band": "5GHz",
+      "width_mhz": null,
+      "signal_dbm": -82,
+      "signal_estimated": false,
+      "security": "wpa2",
+      "phy": null,
+      "connected": false,
+      "raw_security": "wpa2"
+    },
+    {
+      "ssid": "Office-Secure",
+      "ssid_visibility": "visible",
+      "bssid": "55:66:77:88:99:aa",
+      "channel": 149,
+      "band": "5GHz",
+      "width_mhz": null,
+      "signal_dbm": -67,
+      "signal_estimated": false,
+      "security": "enterprise",
+      "phy": null,
+      "connected": false,
+      "raw_security": "enterprise"
+    }
+  ],
+  "channel_usage": {
+    "2.4GHz": {
+      "1": 1,
+      "6": 5,
+      "8": 1,
+      "11": 1
+    },
+    "5GHz": {
+      "36": 1,
+      "100": 1,
+      "149": 1
+    }
+  },
+  "findings": [
+    {
+      "id": "ssid_security_mismatch",
+      "severity": "high",
+      "title": "Same network name with different security types",
+      "subject": "HomeNet",
+      "evidence": "advertised: open, wpa2 (3 entries)",
+      "recommendation": "If this is your network, check for an unknown access point copying its name (possible 'evil twin') or a misconfigured extender. Do not join the open one."
+    },
+    {
+      "id": "own_channel_congestion",
+      "severity": "low",
+      "title": "Crowded channel for 'HomeNet' on 2.4GHz",
+      "subject": "HomeNet",
+      "evidence": "channel 6: 4 on the same channel, 1 overlapping",
+      "recommendation": "Try channel 1."
+    },
+    {
+      "id": "net_open_nearby",
+      "severity": "info",
+      "title": "Open network nearby",
+      "subject": "CafeGuest",
+      "evidence": "no encryption advertised",
+      "recommendation": "Avoid joining unknown open networks, or use a VPN if you must."
+    },
+    {
+      "id": "net_wep_nearby",
+      "severity": "info",
+      "title": "Network using obsolete WEP nearby",
+      "subject": "OldRouter",
+      "evidence": "advertised security: WEP",
+      "recommendation": "Do not join it; if you know the owner, tell them to upgrade."
+    }
+  ],
+  "notes": [],
+  "interpretation": "This is an analysis of the scan results your computer already collected. It cannot see passwords, encryption quality beyond the advertised security type, or devices on the network, and it cannot prove a network is safe or that a duplicate name is an attack. Findings about networks you do not own are informational.",
+  "limitations": [
+    "Passive only: no frames are captured or sent, and no network is joined or tested.",
+    "Security type is what the access point advertises; it says nothing about password strength.",
+    "Scan results depend on your operating system and can be incomplete or cached.",
+    "Duplicate network names are normal for mesh systems and extenders; a mismatch is a prompt to check, not proof of attack."
+  ],
+  "scanned_at": "2026-12-24T00:00:00+00:00"
+}
