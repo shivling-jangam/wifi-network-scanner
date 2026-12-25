@@ -29,6 +29,7 @@ NMCLI = (r"Home\:Net:AA\:BB\:CC\:11\:22\:33:6:2437 MHz:78:WPA2" "\n" r":11\:22\:
     ("WPA1 WPA2", "wpa/wpa2"), ("spairport_security_mode_wpa_wpa2_personal", "wpa/wpa2"),
     ("spairport_security_mode_wpa3_personal", "wpa3"), ("WPA3", "wpa3"), ("SAE", "wpa3"),
     ("WPA2 WPA3", "wpa2/wpa3"), ("spairport_security_mode_wpa3_transition", "wpa2/wpa3"),
+    ("pairport_security_mode_wpa3_transition", "wpa2/wpa3"),
     ("WPA2 802.1X", "enterprise"), ("spairport_security_mode_wpa2_enterprise", "enterprise"),
     ("OWE", "owe"), ("", "unknown"), ("mystery", "unknown"), (None, "unknown"), (5, "unknown"),
 ])
@@ -91,3 +92,18 @@ def test_parse_csv_and_limits():
     assert parse_csv("")[0] == [] and parse_csv(None)[0] == []
     many = "ssid,security\n" + "".join(f"n{i},wpa2\n" for i in range(parsers.MAX_NETWORKS + 50))
     assert len(parse_csv(many)[0]) == parsers.MAX_NETWORKS
+
+def test_parse_system_profiler_ignores_empty_connected_interface():
+    data = json.loads(PROFILER)
+    interfaces = data["SPAirPortDataType"][0]["spairport_airport_interfaces"]
+
+    interfaces.append({
+        "_name": "en1",
+        "spairport_current_network_information": {},
+        "spairport_airport_other_local_wireless_networks": [],
+    })
+
+    networks, notes = parse_system_profiler(json.dumps(data))
+
+    assert len(networks) == 4
+    assert sum(network["connected"] for network in networks) == 1

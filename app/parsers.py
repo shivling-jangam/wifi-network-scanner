@@ -27,7 +27,9 @@ def normalize_security(raw: object) -> str:
     """Map a raw security string to open, wep, wpa, wpa/wpa2, wpa2, wpa2/wpa3, wpa3, owe, enterprise or unknown."""
     if not isinstance(raw, str):
         return "unknown"
-    text = raw.lower().replace("spairport_security_mode_", "").strip()
+    text = raw.lower().strip()
+    for prefix in ("spairport_security_mode_", "pairport_security_mode_"):
+        text = text.removeprefix(prefix)
     if text in ("", "unknown"):
         return "unknown"
     if text in ("none", "open", "--") or text.startswith("none"):
@@ -127,7 +129,18 @@ def parse_system_profiler(text: str) -> tuple[list[dict], list[str]]:
         if isinstance(node, dict):
             for key, value in node.items():
                 if key == "spairport_current_network_information" and isinstance(value, dict):
-                    networks.append(_from_profiler_entry(value, True))
+                    has_network_data = any(
+                        value.get(field)
+                        for field in (
+                            "_name",
+                            "spairport_network_channel",
+                            "spairport_security_mode",
+                            "spairport_network_phymode",
+                            "spairport_signal_noise",
+                        )
+                    )
+                    if has_network_data:
+                        networks.append(_from_profiler_entry(value, True))
                 elif "wireless_networks" in key and isinstance(value, list):
                     networks.extend(_from_profiler_entry(v, False) for v in value if isinstance(v, dict))
                 else:
