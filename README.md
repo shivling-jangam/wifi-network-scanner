@@ -11,6 +11,14 @@ baseline. Its strongest findings apply only to networks **you name as your own**
 **What it does not do:** it never sends or captures Wi-Fi frames, uses monitor mode, joins any network, tests or cracks
 passwords, or probes devices. It only parses text from `system_profiler` (macOS), `nmcli` (Linux) or a file you provide.
 
+## Live Demo
+
+[Open the Wi-Fi Network Scanner dashboard](https://wifi-network-scanner-jetopgsosjf3jnkfpufart.streamlit.app)
+
+## Dashboard Screenshot
+
+![Wi-Fi Network Scanner dashboard using synthetic sample data](docs/images/wifi-scanner-dashboard.png)
+
 ## Architecture
 ```text
 system_profiler / nmcli / saved file -> parsers (sanitised network records) -> analyzer (rules) -> CLI / Streamlit dashboard
