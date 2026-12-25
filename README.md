@@ -1,5 +1,8 @@
 # Wi-Fi Network Scanner
 
+[![Wi-Fi Network Scanner CI](https://github.com/shivling-jangam/wifi-network-scanner/actions/workflows/ci.yml/badge.svg)](https://github.com/shivling-jangam/wifi-network-scanner/actions/workflows/ci.yml)
+
+
 A defensive, **passive** portfolio project. It reads the list of nearby Wi-Fi networks that your operating system has
 already collected, and reviews it for weak or suspicious settings: open or WEP/WPA networks, a network name that appears
 with different security types (a possible "evil twin"), weak signal, crowded channels, and unknown new networks since a
