@@ -73,3 +73,13 @@ dashboard) before sharing screenshots or committing reports.
 
 ## Future improvements
 CoreWLAN integration for BSSIDs on macOS, vendor lookup from the BSSID prefix, scheduled scans with notifications, a labelled corpus of real scan outputs.
+
+
+## Author
+
+**Shivling Jangam**  
+Cybersecurity Student | Aspiring SOC Analyst L1
+
+- GitHub: [shivling-jangam](https://github.com/shivling-jangam)
+- LinkedIn: [Profile](https://www.linkedin.com/in/shivling-jangam-55a37a415/)
+- Portfolio: [Visit Portfolio](https://shivling-jangam.lovable.app)
